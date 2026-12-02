@@ -18,6 +18,7 @@ use Apie\Faker\ApieObjectFaker;
 use Apie\FtpServer\FtpServerCommand;
 use Apie\Graphql\Factories\GraphqlSchemaFactory;
 use Apie\HtmlBuilders\FormBuildContext;
+use Apie\JavascriptCdn\RouteDefinitions\JavascriptCdnRouteDefinitionProvider;
 use Apie\Maker\Utils;
 use Apie\McpServer\RunMcpServerCommand;
 use Apie\RestApi\OpenApi\OpenApiGenerator;
@@ -53,6 +54,7 @@ class ApieConfigFileLocator extends FileLocator
         'ftp.yaml' => [FtpServerCommand::class, '..', 'Apie\\FtpServer\\FtpServerServiceProvider'],
         'html_builders.yaml' => [FormBuildContext::class, '..', 'Apie\\HtmlBuilders\\HtmlBuilderServiceProvider'],
         'graphql.yaml' => [GraphqlSchemaFactory::class, '../..', 'Apie\\Graphql\\GraphqlServiceProvider'],
+        'javascript_cdn.yaml' => [JavascriptCdnRouteDefinitionProvider::class, '../..', 'Apie\\JavascriptCdn\\JavascriptCdnServiceProvider'],
         'maker.yaml' => [Utils::class, '..', 'Apie\\Maker\\MakerServiceProvider'],
         'mcp_server.yaml' => [RunMcpServerCommand::class, '..', 'Apie\\McpServer\\McpServerServiceProvider'],
         'rest_api.yaml' => [OpenApiGenerator::class, '../..', 'Apie\\RestApi\\RestApiServiceProvider'],
