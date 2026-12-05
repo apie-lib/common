@@ -106,25 +106,40 @@ final class RunItemMethodAction implements MethodActionInterface
                             0,
                             $methodError
                         );
-                        throw ValidationException::createFromArray(['' => $error]);
+                        IntegrationTestLogger::logException($error);
+                        return ActionResponse::createClientError(
+                            $this->apieFacade,
+                            $context,
+                            ValidationException::createFromArray(['' => $error])
+                        );
                     }
                 }
             }
 
-            $result = $this->apieFacade->denormalizeOnMethodCall(
-                $rawContents,
-                $resource,
-                $method,
-                $context
-            );
+            try {
+                $result = $this->apieFacade->denormalizeOnMethodCall(
+                    $rawContents,
+                    $resource,
+                    $method,
+                    $context
+                );
+            } catch (Exception $error) {
+                IntegrationTestLogger::logException($error);
+                return ActionResponse::createClientError($this->apieFacade, $context, $error);
+            }
             if ($resource !== null) {
                 if (!$lock->isAcquired()) {
                     throw new \LogicException('Lock was released before modification was finished!');
                 }
-                $resource = $this->apieFacade->persistExisting(
-                    $resource,
-                    new BoundedContextId($context->getContext(ContextConstants::BOUNDED_CONTEXT_ID))
-                );
+                try {
+                    $resource = $this->apieFacade->persistExisting(
+                        $resource,
+                        new BoundedContextId($context->getContext(ContextConstants::BOUNDED_CONTEXT_ID))
+                    );
+                } catch (Exception $error) {
+                    IntegrationTestLogger::logException($error);
+                    return ActionResponse::createClientError($this->apieFacade, $context, $error);
+                }
             }
         } finally {
             $lock->release();

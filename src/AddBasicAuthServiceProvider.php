@@ -25,7 +25,7 @@ class AddBasicAuthServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\Common\BasicAuth\AddBasicAuthContextBuilder::class,
-            array(
+            array (
               0 => 'apie.core.context_builder',
             )
         );
@@ -41,7 +41,7 @@ class AddBasicAuthServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\Common\BasicAuth\AddBasicAuthToOpenApiSubscriber::class,
-            array(
+            array (
               0 => 'kernel.event_subscriber',
             )
         );
