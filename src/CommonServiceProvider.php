@@ -33,7 +33,7 @@ class CommonServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\Common\ContextBuilders\AddEventDispatcherContextBuilder::class,
-            array (
+            array(
               0 => 'apie.core.context_builder',
             )
         );
@@ -51,7 +51,7 @@ class CommonServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\Common\ContextBuilders\AddTextEncrypterContextBuilder::class,
-            array (
+            array(
               0 => 'apie.core.context_builder',
             )
         );
@@ -69,7 +69,7 @@ class CommonServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\Common\Command\ApieUpdateRecalculatingCommand::class,
-            array (
+            array(
               0 => 'console.command',
             )
         );
@@ -87,7 +87,7 @@ class CommonServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\Common\Command\ApieAuditLogForMigrationCommand::class,
-            array (
+            array(
               0 => 'console.command',
             )
         );
@@ -104,7 +104,7 @@ class CommonServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\Common\Command\ApieMakeTranslationFileCommand::class,
-            array (
+            array(
               0 => 'console.command',
             )
         );
@@ -123,7 +123,7 @@ class CommonServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\Common\ApieFacade::class,
-            array (
+            array(
               0 => 'apie.context',
             )
         );
@@ -141,7 +141,7 @@ class CommonServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\Common\LoginService::class,
-            array (
+            array(
               0 => 'apie.context',
             )
         );
@@ -167,7 +167,7 @@ class CommonServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\Common\Translator\ResourceNameTranslationProvider::class,
-            array (
+            array(
               0 => 'apie.translation_collector',
             )
         );
@@ -183,7 +183,7 @@ class CommonServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\Common\Translator\ReadAttributeTranslationProvider::class,
-            array (
+            array(
               0 => 'apie.translation_collector',
             )
         );
@@ -199,7 +199,7 @@ class CommonServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\Common\Translator\ResourceActionTranslationProvider::class,
-            array (
+            array(
               0 => 'apie.translation_collector',
             )
         );
@@ -240,7 +240,7 @@ class CommonServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\Common\Events\AddAuditLog::class,
-            array (
+            array(
               0 => 'kernel.event_subscriber',
             )
         );
@@ -278,7 +278,7 @@ class CommonServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\Core\Policies\PolicyManager::class,
-            array (
+            array(
               0 => 'apie.context',
             )
         );
@@ -313,7 +313,7 @@ class CommonServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\Common\ContextBuilders\ServiceContextBuilder::class,
-            array (
+            array(
               0 => 'apie.core.context_builder',
             )
         );
@@ -329,9 +329,9 @@ class CommonServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\Common\ContextBuilders\CheckAuthenticatedContextBuilder::class,
-            array (
-              0 => 
-              array (
+            array(
+              0 =>
+              array(
                 'name' => 'apie.core.context_builder',
                 'priority' => -1,
               ),
@@ -349,7 +349,7 @@ class CommonServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\Common\Events\AddAuthenticationCookie::class,
-            array (
+            array(
               0 => 'kernel.event_subscriber',
             )
         );
@@ -365,7 +365,7 @@ class CommonServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\Common\ContextBuilders\AddLockManagerContextBuilder::class,
-            array (
+            array(
               0 => 'apie.core.context_builder',
             )
         );
@@ -381,7 +381,7 @@ class CommonServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\Common\ContextBuilders\LocaleContextBuilder::class,
-            array (
+            array(
               0 => 'apie.core.context_builder',
             )
         );
@@ -398,7 +398,7 @@ class CommonServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\Common\Wrappers\RequestAwareInMemoryDatalayer::class,
-            array (
+            array(
               0 => 'apie.datalayer',
               1 => 'always-singleton',
             )
