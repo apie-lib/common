@@ -50,6 +50,7 @@ abstract class Configuration implements ConfigurationInterface
         $cmsConfig = $children->arrayNode('cms');
         $cmsConfig->children()
           ->scalarNode('base_url')->defaultValue('/cms')->end()
+          ->integerNode('max_stored_form_states')->min(1)->defaultValue(10)->info('Maximum number of forms of which the filled in values and validation errors are remembered in the session.')->end()
           ->arrayNode('asset_folders')->scalarPrototype()->end()
         ->end();
         $this->addCmsOptions($cmsConfig);
