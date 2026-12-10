@@ -1,6 +1,7 @@
 <?php
 namespace Apie\Common\Actions;
 
+use Apie\Common\Actions\Concerns\ChecksIfNoneMatch;
 use Apie\Common\Events\ApieResourceRead;
 use Apie\Common\Exceptions\EntityNotModifiedException;
 use Apie\Common\Other\LockUtil;
@@ -32,6 +33,8 @@ use ReflectionClass;
  */
 final class GetItemAction implements ActionInterface
 {
+    use ChecksIfNoneMatch;
+
     public function __construct(private readonly ApieFacadeInterface $apieFacade)
     {
     }
@@ -94,19 +97,6 @@ final class GetItemAction implements ActionInterface
         }
         $context->dispatchEvent(new ApieResourceRead($result, $context));
         return ActionResponse::createRunSuccess($this->apieFacade, $context, $result, $result);
-    }
-
-    private function ifNoneMatchIncludes(string $ifNoneMatch, string $etag): bool
-    {
-        preg_match_all('/(?:W\/)?"[^"]*"|\*/', $ifNoneMatch, $matches);
-        $currentEtag = '"' . $etag . '"';
-        foreach ($matches[0] as $candidate) {
-            if ($candidate === '*' || preg_replace('/^W\//', '', $candidate) === $currentEtag) {
-                return true;
-            }
-        }
-
-        return false;
     }
 
     /**

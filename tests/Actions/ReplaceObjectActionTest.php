@@ -30,7 +30,7 @@ class ReplaceObjectActionTest extends TestCase
     public function it_can_create_a_new_object_with_put(): void
     {
         $testItem = $this->givenAnApieFacade(ReplaceObjectAction::class);
-        $identifier = '123e4567-e89b-12d3-a456-426614174000';
+        $identifier = '123e4567-e89b-42d3-a456-426614174000';
         $context = new ApieContext([
             ContextConstants::RESOURCE_NAME => UserWithAddress::class,
             ContextConstants::RESOURCE_ID => $identifier,
@@ -48,7 +48,7 @@ class ReplaceObjectActionTest extends TestCase
                 'zipcode' => '11111',
                 'city' => 'Springfield',
             ],
-            'id' => '123e4567-e89b-12d3-a456-426614174000',
+            'id' => '123e4567-e89b-42d3-a456-426614174000',
         ]);
 
         $this->assertSame(201, $response->getStatusCode());
@@ -62,7 +62,7 @@ class ReplaceObjectActionTest extends TestCase
     public function it_replaces_an_existing_object_with_put_when_accessible(): void
     {
         $testItem = $this->givenAnApieFacade(ReplaceObjectAction::class);
-        $identifier = '123e4567-e89b-12d3-a456-426614174000';
+        $identifier = '123e4567-e89b-42d3-a456-426614174000';
         $postContext = new ApieContext([
             ContextConstants::RESOURCE_NAME => UserWithAddress::class,
             ContextConstants::BOUNDED_CONTEXT_ID => 'default',
@@ -75,7 +75,7 @@ class ReplaceObjectActionTest extends TestCase
                 'zipcode' => '11111',
                 'city' => 'Springfield',
             ],
-            'id' => '123e4567-e89b-12d3-a456-426614174000',
+            'id' => '123e4567-e89b-42d3-a456-426614174000',
         ]);
         $putContext = $postContext
             ->withContext(ContextConstants::RESOURCE_ID, $identifier)
@@ -90,7 +90,7 @@ class ReplaceObjectActionTest extends TestCase
                 'zipcode' => '11111',
                 'city' => 'Springfield',
             ],
-            'id' => '123e4567-e89b-12d3-a456-426614174000',
+            'id' => '123e4567-e89b-42d3-a456-426614174000',
         ]);
 
         $this->assertSame(201, $original->getStatusCode());
@@ -101,7 +101,7 @@ class ReplaceObjectActionTest extends TestCase
     #[\PHPUnit\Framework\Attributes\Test]
     public function it_returns_conflict_for_a_stale_if_match_on_put(): void
     {
-        $identifier = UserWithAddressIdentifier::fromNative('123e4567-e89b-12d3-a456-426614174000');
+        $identifier = UserWithAddressIdentifier::fromNative('123e4567-e89b-42d3-a456-426614174000');
         $resource = $this->createMock(EntityInterface::class);
         $resource->method('getId')->willReturn($identifier);
         $existing = $this->createMock(EntityInterface::class);
@@ -139,7 +139,7 @@ class ReplaceObjectActionTest extends TestCase
     #[\PHPUnit\Framework\Attributes\Test]
     public function it_does_not_replace_an_existing_object_the_user_cannot_access(): void
     {
-        $identifier = UserWithAddressIdentifier::fromNative('123e4567-e89b-12d3-a456-426614174000');
+        $identifier = UserWithAddressIdentifier::fromNative('123e4567-e89b-42d3-a456-426614174000');
         $resource = $this->createMockForIntersectionOfInterfaces([
             EntityInterface::class,
             RequiresPermissionsInterface::class,

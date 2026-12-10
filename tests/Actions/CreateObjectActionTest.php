@@ -35,7 +35,7 @@ class CreateObjectActionTest extends TestCase
                     'zipcode' => '11111',
                     'city' => 'Springfield',
                 ],
-                'id' => '123e4567-e89b-12d3-a456-426614174000',
+                'id' => '123e4567-e89b-42d3-a456-426614174000',
             ]
         );
 
@@ -48,7 +48,7 @@ class CreateObjectActionTest extends TestCase
                     'zipcode' => '11111',
                     'city' => 'Springfield',
                 ]),
-                'id' => '123e4567-e89b-12d3-a456-426614174000',
+                'id' => '123e4567-e89b-42d3-a456-426614174000',
             ],
             $response->getResultAsNativeData()->toArray()
         );
@@ -74,12 +74,12 @@ class CreateObjectActionTest extends TestCase
                 'zipcode' => '11111',
                 'city' => 'Springfield',
             ],
-            'id' => '123e4567-e89b-12d3-a456-426614174000',
+            'id' => '123e4567-e89b-42d3-a456-426614174000',
         ]);
 
         $this->assertSame(201, $response->getStatusCode());
         $this->assertSame(
-            '123e4567-e89b-12d3-a456-426614174000',
+            '123e4567-e89b-42d3-a456-426614174000',
             $response->getResultAsNativeData()['id']
         );
     }
