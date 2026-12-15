@@ -1,6 +1,7 @@
 <?php
 namespace Apie\Common\ValueObjects;
 
+use Apie\Core\ApieLib;
 use Apie\Core\Attributes\FakeMethod;
 use Apie\Core\BoundedContext\BoundedContextId;
 use Apie\Core\Entities\EntityInterface;
@@ -74,7 +75,7 @@ final class DecryptedAuthenticatedUser implements StringValueObjectInterface
 
     public function isExpired(): bool
     {
-        return $this->expireTime <= time();
+        return $this->expireTime <= ApieLib::getPsrClock()->now()->getTimestamp();
     }
 
     public function getExpireTime(): int

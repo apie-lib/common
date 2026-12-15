@@ -21,6 +21,7 @@ use Apie\HtmlBuilders\FormBuildContext;
 use Apie\JavascriptCdn\RouteDefinitions\JavascriptCdnRouteDefinitionProvider;
 use Apie\Maker\Utils;
 use Apie\McpServer\RunMcpServerCommand;
+use Apie\OauthServer\Tokens\TokenService;
 use Apie\RestApi\OpenApi\OpenApiGenerator;
 use Apie\SchemaGenerator\ComponentsBuilderFactory;
 use Apie\Serializer\Serializer;
@@ -57,6 +58,7 @@ class ApieConfigFileLocator extends FileLocator
         'javascript_cdn.yaml' => [JavascriptCdnRouteDefinitionProvider::class, '../..', 'Apie\\JavascriptCdn\\JavascriptCdnServiceProvider'],
         'maker.yaml' => [Utils::class, '..', 'Apie\\Maker\\MakerServiceProvider'],
         'mcp_server.yaml' => [RunMcpServerCommand::class, '..', 'Apie\\McpServer\\McpServerServiceProvider'],
+        'oauth_server.yaml' => [TokenService::class, '../..', 'Apie\\OauthServer\\OauthServerServiceProvider'],
         'rest_api.yaml' => [OpenApiGenerator::class, '../..', 'Apie\\RestApi\\RestApiServiceProvider'],
         'serializer.yaml' => [Serializer::class, '..', 'Apie\\Serializer\\SerializerServiceProvider'],
         'schema_generator.yaml' => [ComponentsBuilderFactory::class, '..', 'Apie\\SchemaGenerator\\SchemaGeneratorServiceProvider'],

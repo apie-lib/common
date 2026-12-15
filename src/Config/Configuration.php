@@ -29,6 +29,7 @@ abstract class Configuration implements ConfigurationInterface
         'enable_graphql' => 'Apie\Graphql\Factories\GraphqlSchemaFactory',
         'enable_maker' => 'Apie\Maker\Utils',
         'enable_mcp_server' => 'Apie\McpServer\RunMcpServerCommand',
+        'enable_oauth_server' => 'Apie\OauthServer\Tokens\TokenService',
         'enable_rest_api' => 'Apie\RestApi\OpenApi\OpenApiGenerator',
         'enable_console' => 'Apie\Console\ConsoleCommandFactory',
         'enable_twig_template_layout_renderer' => 'Apie\TwigTemplateLayoutRenderer\TwigRenderer',
@@ -70,6 +71,25 @@ abstract class Configuration implements ConfigurationInterface
           ->scalarNode('public_ip')->defaultValue('127.0.0.1')->end()
           ->scalarNode('passive_min_port')->defaultValue('49152')->end()
           ->scalarNode('passive_max_port')->defaultValue('65534')->end()
+        ->end();
+
+        $oauthConfig = $children->arrayNode('oauth_server');
+        $oauthConfig->children()
+          ->scalarNode('base_url')->defaultValue('/oauth')->end()
+          ->integerNode('access_token_lifetime')->min(1)->defaultValue(3600)->end()
+          ->integerNode('authorization_code_lifetime')->min(1)->defaultValue(60)->end()
+          ->booleanNode('add_to_openapi')->defaultTrue()->info('Adds the OAuth2 login to the OpenAPI spec of the rest api.')->end()
+          ->booleanNode('swagger_client')->defaultTrue()->info("Registers a client with id 'swagger' for the swagger ui of the rest api, if rest api and add_to_openapi are enabled.")->end()
+          ->arrayNode('clients')
+            ->useAttributeAsKey('id')
+            ->arrayPrototype()
+              ->children()
+                ->arrayNode('redirect_uris')->scalarPrototype()->end()->end()
+                ->scalarNode('secret')->defaultNull()->end()
+                ->scalarNode('name')->end()
+              ->end()
+            ->end()
+          ->end()
         ->end();
 
         $ftpConfig = $children->arrayNode('graphql');

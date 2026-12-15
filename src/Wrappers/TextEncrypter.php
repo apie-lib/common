@@ -19,4 +19,12 @@ final class TextEncrypter
     {
         return Crypto::decryptWithPassword($encryptedText, $this->encryptionKey);
     }
+
+    /**
+     * Creates a HMAC-SHA256 signature with a key derived from the encryption key, so the key itself is never used directly for signing.
+     */
+    public function sign(string $text): string
+    {
+        return hash_hmac('sha256', $text, hash_hmac('sha256', 'apie-signature', $this->encryptionKey, true), true);
+    }
 }
