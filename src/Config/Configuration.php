@@ -78,6 +78,8 @@ abstract class Configuration implements ConfigurationInterface
           ->scalarNode('base_url')->defaultValue('/oauth')->end()
           ->integerNode('access_token_lifetime')->min(1)->defaultValue(3600)->end()
           ->integerNode('authorization_code_lifetime')->min(1)->defaultValue(60)->end()
+          ->integerNode('refresh_token_lifetime')->min(0)->defaultValue(2592000)->info('Lifetime in seconds of refresh tokens, 0 disables refresh tokens.')->end()
+          ->scalarNode('private_key')->defaultNull()->info('RSA private key (PEM contents or path to a PEM file) to sign OpenID Connect id tokens with RS256 and publish the public key on the jwks endpoint. Without it id tokens are signed with HS256.')->end()
           ->booleanNode('add_to_openapi')->defaultTrue()->info('Adds the OAuth2 login to the OpenAPI spec of the rest api.')->end()
           ->booleanNode('swagger_client')->defaultTrue()->info("Registers a client with id 'swagger' for the swagger ui of the rest api, if rest api and add_to_openapi are enabled.")->end()
           ->arrayNode('clients')
