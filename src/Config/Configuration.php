@@ -104,6 +104,7 @@ abstract class Configuration implements ConfigurationInterface
         $aiConfig->children()
             ->scalarNode('base_url')->defaultValue('https://api.openai.com/v1')->end()
             ->scalarNode('api_key')->defaultValue('no-value')->end()
+            ->scalarNode('chat_model')->defaultValue('gpt-4o-mini')->end()
         ->end();
 
         $children->arrayNode('datalayers')
